@@ -21,7 +21,9 @@ function TermsOfUse() {
       </p>
       <p className="mt-2">Le service est fourni gratuitement et ne nécessite aucune création de compte.</p>
       <p className="mt-2">
-        Les formats acceptés sont PDF, PNG et JPEG. Le Site ne fixe pas de taille maximale : les fichiers étant
+        Les formats acceptés sont PDF, PNG, JPEG et Word (.docx). Les documents Word sont convertis en PDF avant
+        d'être traités ; cette conversion est approximative et son résultat peut différer du document d'origine. Le
+        Site ne fixe pas de taille maximale : les fichiers étant
         traités sur l'appareil de l'utilisateur, la taille des fichiers pouvant être traités dépend des capacités de
         cet appareil et de son navigateur.
       </p>

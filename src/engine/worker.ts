@@ -17,6 +17,7 @@ import {
   type PageData,
 } from "./pdf";
 import { openStorage, type Storage } from "./storage";
+import { wordToPdf } from "./word";
 import { zip } from "./zip";
 
 const PDF = "application/pdf";
@@ -232,11 +233,20 @@ const methods: Record<string, (...args: any[]) => Promise<unknown>> = {
           (starts([0x50, 0x4b, 0x03, 0x04]) || starts([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]))));
     if (!signatureOk) throw new Error("File content does not match its declared type");
 
+    // A Word document is converted to PDF first, then handled like any PDF.
+    // Only .docx (a ZIP container) can be converted, not the legacy .doc.
+    let pdfData: Uint8Array = data;
     if (WORD_TYPES.includes(type)) {
-      throw new Error("La conversion des fichiers Word n'est pas encore disponible");
+      if (!starts([0x50, 0x4b, 0x03, 0x04])) {
+        throw new Error("Les anciens fichiers .doc ne sont pas pris en charge : enregistrez le document en .docx ou en PDF");
+      }
+      pdfData = await wordToPdf(data);
     }
 
-    const extracted = type === PDF ? splitPdf(await loadMupdf(), data) : [await readImage(data, type)];
+    const extracted =
+      type === "image/png" || type === "image/jpeg"
+        ? [await readImage(data, type)]
+        : splitPdf(await loadMupdf(), pdfData);
     const fileId = uuid();
     const visible = state.pages.filter((p) => !p.deleted);
     let position = visible.reduce((max, p) => Math.max(max, p.position), -1) + 1;

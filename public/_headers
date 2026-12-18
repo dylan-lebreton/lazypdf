@@ -11,3 +11,7 @@
 # File names under /assets carry a hash of their content: they never change.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The Word converter's file name carries its version: it never changes either.
+/word/*
+  Cache-Control: public, max-age=31536000, immutable

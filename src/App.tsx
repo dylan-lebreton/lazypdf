@@ -7,6 +7,7 @@ import ToolPanel from "./components/ToolPanel";
 import BottomNav, { type MobileTab } from "./components/BottomNav";
 import useStore from "./store";
 import { getState, uploadFile } from "./api";
+import WordConfirm, { confirmWordFiles } from "./components/WordConfirm";
 import useIsMobile from "./hooks/useIsMobile";
 import type { Page } from "./models/Page";
 
@@ -62,8 +63,8 @@ function App() {
   const handleDrop = async (e: React.DragEvent) => {
     e.preventDefault();
     setDragging(false);
-    const files = Array.from(e.dataTransfer.files).filter((f) =>
-      ACCEPTED_TYPES.includes(f.type),
+    const files = await confirmWordFiles(
+      Array.from(e.dataTransfer.files).filter((f) => ACCEPTED_TYPES.includes(f.type)),
     );
     const { addFile, replaceFileId, removeFile, setBusy } =
       useStore.getState();
@@ -147,6 +148,7 @@ function App() {
         </div>
         <BottomNav active={mobileTab} onChange={setMobileTab} />
         {cookieNotice}
+      <WordConfirm />
       </div>
     );
   }
@@ -173,6 +175,7 @@ function App() {
       </div>
       <Footer />
       {cookieNotice}
+      <WordConfirm />
     </div>
   );
 }

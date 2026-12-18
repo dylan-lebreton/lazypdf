@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import useStore from "../store";
 import { uploadFile, deletePages } from "../api";
+import { confirmWordFiles } from "./WordConfirm";
 import type { AppFile } from "../models/AppFile";
 import type { Page } from "../models/Page";
 import {
@@ -151,13 +152,15 @@ function FilePanel({ mobile = false }: { mobile?: boolean }) {
     setUploadError(null);
     const errors: string[] = [];
 
-    const validFiles = fileList.filter((file) => {
-      if (!ACCEPTED_TYPES.includes(file.type)) {
-        errors.push(`${file.name}: type non supporté`);
-        return false;
-      }
-      return true;
-    });
+    const validFiles = await confirmWordFiles(
+      fileList.filter((file) => {
+        if (!ACCEPTED_TYPES.includes(file.type)) {
+          errors.push(`${file.name}: type non supporté`);
+          return false;
+        }
+        return true;
+      }),
+    );
 
     if (validFiles.length > 0) setBusy(true);
 

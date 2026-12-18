@@ -15,6 +15,7 @@ l'utilisateur (IndexedDB), le temps de la session.
   - `worker.ts` : la session (fichiers, pages, historique d'annulation) et les opérations.
   - `pdf.ts` : les opérations sur les PDF, avec [MuPDF.js](https://mupdf.readthedocs.io/en/latest/mupdf-js.html) (WebAssembly).
   - `image.ts` : les opérations sur les images (canvas).
+  - `word.ts` : la conversion des documents Word (.docx) en PDF, avec [office2pdf](https://github.com/developer0hye/office2pdf) (WebAssembly), téléchargé seulement quand un fichier Word est ajouté. Voir `src/engine/office2pdf/README.md`.
   - `storage.ts` : le stockage local de la session.
   - `zip.ts` : l'écriture des archives ZIP.
 
