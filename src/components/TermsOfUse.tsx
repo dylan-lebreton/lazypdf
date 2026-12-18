@@ -21,13 +21,15 @@ function TermsOfUse() {
       </p>
       <p className="mt-2">Le service est fourni gratuitement et ne nécessite aucune création de compte.</p>
       <p className="mt-2">
-        La taille maximale par fichier importé est de 100 Mo. Les formats acceptés sont PDF, PNG et JPEG.
+        Les formats acceptés sont PDF, PNG et JPEG. Le Site ne fixe pas de taille maximale : les fichiers étant
+        traités sur l'appareil de l'utilisateur, la taille des fichiers pouvant être traités dépend des capacités de
+        cet appareil et de son navigateur.
       </p>
 
       <h3 className="font-semibold text-neutral-900 mt-5 mb-2">Article 3 — Accès au service</h3>
       <p>
         Le Site est accessible gratuitement à tout utilisateur disposant d'un accès à Internet et d'un navigateur web
-        compatible.
+        récent et compatible.
       </p>
       <p className="mt-2">
         L'éditeur s'efforce de maintenir le service accessible en permanence, mais ne garantit pas une disponibilité
@@ -37,7 +39,7 @@ function TermsOfUse() {
 
       <h3 className="font-semibold text-neutral-900 mt-5 mb-2">Article 4 — Responsabilités de l'utilisateur</h3>
       <p>
-        L'utilisateur est seul responsable de l'utilisation qu'il fait du service et des fichiers qu'il y importe.
+        L'utilisateur est seul responsable de l'utilisation qu'il fait du service et des fichiers qu'il y traite.
       </p>
       <p className="mt-2">
         L'utilisateur garantit qu'il dispose de l'ensemble des droits et autorisations nécessaires sur les fichiers
@@ -48,42 +50,41 @@ function TermsOfUse() {
         diffamatoires ou portant atteinte aux droits de tiers.
       </p>
 
-      <h3 className="font-semibold text-neutral-900 mt-5 mb-2">Article 5 — Stockage temporaire et suppression des fichiers</h3>
+      <h3 className="font-semibold text-neutral-900 mt-5 mb-2">Article 5 — Traitement local des fichiers</h3>
       <p>
-        Les fichiers importés par l'utilisateur sont stockés temporairement sur les serveurs du Site pour la seule
-        exécution du service demandé.
+        Les fichiers ouverts par l'utilisateur sont traités dans son navigateur, sur son propre appareil. Ils ne sont
+        transmis ni à l'éditeur, ni à l'hébergeur, ni à aucun tiers.
       </p>
       <p className="mt-2">
-        Aucun fichier n'est conservé de manière permanente. Les fichiers sont automatiquement et définitivement
-        supprimés de nos serveurs au plus tard vingt-quatre (24) heures après leur importation, ou à l'expiration de
-        la session de l'utilisateur, selon la première de ces échéances.
+        Pendant la session de travail, les pages des fichiers sont conservées dans le stockage local du navigateur de
+        l'utilisateur. Elles sont effacées lorsque l'utilisateur réinitialise la session ; après la fermeture de
+        l'onglet, elles sont effacées automatiquement à la visite suivante du Site. L'utilisateur peut aussi les
+        effacer en supprimant les données du Site dans les réglages de son navigateur.
       </p>
       <p className="mt-2">
-        L'éditeur ne consulte, n'analyse ni n'accède au contenu des fichiers traités par les utilisateurs.
+        L'éditeur n'a aucun accès aux fichiers traités et ne peut ni les consulter, ni les analyser, ni les
+        restituer.
       </p>
 
-      <h3 className="font-semibold text-neutral-900 mt-5 mb-2">Article 6 — Utilisation raisonnable et limitations</h3>
+      <h3 className="font-semibold text-neutral-900 mt-5 mb-2">Article 6 — Utilisation raisonnable</h3>
       <p>
-        L'éditeur se réserve le droit de limiter le nombre de requêtes par session et par adresse IP afin de garantir
-        la qualité du service pour l'ensemble des utilisateurs et de prévenir tout usage abusif.
-      </p>
-      <p className="mt-2">
-        L'utilisateur s'engage à ne pas tenter de contourner ces limitations, à ne pas surcharger volontairement le
-        service, et à ne pas utiliser le service à des fins automatisées (scraping, bots) sans autorisation préalable.
+        L'utilisateur s'engage à ne pas surcharger volontairement le Site, à ne pas tenter d'en perturber le
+        fonctionnement et à ne pas l'utiliser à des fins automatisées (scraping, bots) sans autorisation préalable.
       </p>
 
       <h3 className="font-semibold text-neutral-900 mt-5 mb-2">Article 7 — Propriété intellectuelle</h3>
       <p>
-        L'ensemble des éléments du Site (design, code source, logo, textes, interface graphique) est la propriété
-        exclusive de Dylan LEBRETON et est protégé par les dispositions du Code de la propriété intellectuelle.
+        Le code source du Site est un logiciel libre, publié sous la licence GNU Affero General Public License,
+        version 3 (AGPL-3.0), et disponible à l'adresse https://github.com/dylan-lebreton/lazypdf. Il peut être
+        utilisé, copié et modifié dans les conditions de cette licence.
       </p>
       <p className="mt-2">
-        L'utilisation du service ne confère à l'utilisateur aucun droit de propriété intellectuelle sur le Site ou ses
-        composants.
+        Le nom « LazyPDF », le logo et les textes du Site ne sont pas couverts par cette licence et restent la
+        propriété de Dylan LEBRETON, protégés par les dispositions du Code de la propriété intellectuelle.
       </p>
       <p className="mt-2">
-        Les fichiers importés et traités par l'utilisateur restent la propriété exclusive de l'utilisateur. L'éditeur
-        ne revendique aucun droit sur ces fichiers.
+        Les fichiers traités par l'utilisateur restent la propriété exclusive de l'utilisateur. L'éditeur ne
+        revendique aucun droit sur ces fichiers.
       </p>
 
       <h3 className="font-semibold text-neutral-900 mt-5 mb-2">Article 8 — Limitation de responsabilité</h3>
@@ -95,8 +96,10 @@ function TermsOfUse() {
         soit la cause ou la durée.
       </p>
       <p className="mt-2">
-        Il est recommandé à l'utilisateur de toujours conserver une copie de sauvegarde de ses fichiers originaux
-        avant tout traitement.
+        La session de travail n'existe que dans le navigateur de l'utilisateur : elle peut être perdue à la fermeture
+        de l'onglet, à la suppression des données de navigation ou en cas de défaillance de l'appareil. Il est
+        recommandé à l'utilisateur de toujours conserver une copie de sauvegarde de ses fichiers originaux avant tout
+        traitement.
       </p>
 
       <h3 className="font-semibold text-neutral-900 mt-5 mb-2">Article 9 — Liens hypertextes</h3>
@@ -124,13 +127,13 @@ function TermsOfUse() {
       </p>
 
       <h3 className="font-semibold text-neutral-900 mt-5 mb-2">Article 12 — Droit applicable et juridiction compétente</h3>
-      <p>Les présentes CGU sont régies par le droit français.</p>
-      <p className="mt-2">
-        En cas de litige relatif à l'interprétation ou à l'exécution des présentes CGU, et à défaut de résolution
-        amiable, les tribunaux français seront seuls compétents.
+      <p>
+        Les présentes CGU sont régies par le droit français. En cas de litige relatif à l'interprétation ou à
+        l'exécution des présentes CGU, et à défaut de résolution amiable, les tribunaux français seront seuls
+        compétents.
       </p>
 
-      <p className="mt-4 text-xs text-neutral-400">Dernière mise à jour : mars 2026</p>
+      <p className="mt-4 text-xs text-neutral-400">Dernière mise à jour : décembre 2026</p>
     </>
   );
 }

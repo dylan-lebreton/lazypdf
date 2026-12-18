@@ -25,8 +25,6 @@ const WORD_TYPES = [
   "application/msword",
 ];
 const ACCEPTED_TYPES = [PDF, "image/png", "image/jpeg", ...WORD_TYPES];
-const MAX_FILES_PER_SESSION = 20;
-const MAX_UPLOAD_SIZE = 100 * 1024 * 1024;
 const UNDO_LIMIT = 20;
 
 // What changes when a page is transformed.
@@ -219,12 +217,6 @@ const methods: Record<string, (...args: any[]) => Promise<unknown>> = {
   async upload(file: File) {
     const type = file.type;
     if (!ACCEPTED_TYPES.includes(type)) throw new Error(`Unsupported file type: ${type}`);
-    if (state.files.length >= MAX_FILES_PER_SESSION) {
-      throw new Error(`Maximum number of files per session reached (${MAX_FILES_PER_SESSION})`);
-    }
-    if (file.size > MAX_UPLOAD_SIZE) {
-      throw new Error(`File too large (max ${MAX_UPLOAD_SIZE / (1024 * 1024)} MB)`);
-    }
     const data = new Uint8Array(await file.arrayBuffer());
 
     // The declared type comes from the file name: check the first bytes too.

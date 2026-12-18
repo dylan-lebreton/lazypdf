@@ -4,12 +4,12 @@ function LegalMentions() {
       <h3 className="font-semibold text-neutral-900 mt-0 mb-2">Éditeur</h3>
       <p>
         Le site LazyPDF, accessible à l'adresse lazypdf.net, est édité à titre non professionnel par Dylan LEBRETON,
-        personne physique, conformément à l'article 6 III-2 de la loi n° 2004-575 du 21 juin 2004 pour la confiance
-        dans l'économie numérique (LCEN).
+        personne physique, conformément à la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie
+        numérique (LCEN).
       </p>
       <p className="mt-2">Directeur de la publication : Dylan LEBRETON</p>
       <p className="mt-2">
-        Conformément à l'article 6 III-2 de la LCEN, l'éditeur, agissant à titre non professionnel, a communiqué ses
+        Comme le prévoit la LCEN pour les éditeurs agissant à titre non professionnel, l'éditeur a communiqué ses
         éléments d'identification personnelle à son prestataire d'hébergement.
       </p>
 
@@ -24,19 +24,27 @@ function LegalMentions() {
 
       <h3 className="font-semibold text-neutral-900 mt-5 mb-2">Propriété intellectuelle</h3>
       <p>
-        L'ensemble des éléments composant le site (textes, code source, graphismes, logo, interface) est la propriété
-        exclusive de Dylan LEBRETON, sauf mention contraire. Toute reproduction, représentation, modification,
-        publication ou adaptation de tout ou partie de ces éléments est interdite sans autorisation écrite préalable,
-        conformément aux articles L.111-1 et suivants du Code de la propriété intellectuelle.
+        Le code source du site est un logiciel libre, publié par Dylan LEBRETON sous la licence GNU Affero General
+        Public License, version 3 (AGPL-3.0). Il peut être consulté, réutilisé et modifié dans les conditions de cette
+        licence, à l'adresse https://github.com/dylan-lebreton/lazypdf.
+      </p>
+      <p className="mt-2">
+        Le site s'appuie sur des logiciels libres tiers, notamment MuPDF (Artifex Software, Inc.), distribué sous la
+        même licence AGPL-3.0. Chacun reste soumis à sa propre licence.
+      </p>
+      <p className="mt-2">
+        Le nom « LazyPDF », le logo et les textes du site ne sont pas couverts par cette licence. Ils restent la
+        propriété de Dylan LEBRETON, conformément aux articles L.111-1 et suivants du Code de la propriété
+        intellectuelle.
       </p>
 
       <h3 className="font-semibold text-neutral-900 mt-5 mb-2">Limitation de responsabilité</h3>
       <p>Le service est fourni « en l'état », sans garantie d'aucune sorte.</p>
       <p className="mt-2">
-        Les fichiers importés par les utilisateurs sont stockés temporairement sur les serveurs du Site pour la durée
-        nécessaire au traitement. Ils sont automatiquement et définitivement supprimés au plus tard vingt-quatre (24)
-        heures après leur importation. L'éditeur n'accède pas au contenu des fichiers traités et décline toute
-        responsabilité en cas de perte de données, d'altération de fichiers ou d'indisponibilité temporaire du service.
+        Les fichiers ouverts par les utilisateurs sont traités dans leur navigateur, sur leur propre appareil. Ils ne
+        sont transmis ni à l'éditeur ni à l'hébergeur. L'éditeur n'a donc aucun accès à ces fichiers, ne peut ni les
+        consulter ni les restituer, et décline toute responsabilité en cas de perte de données, d'altération de
+        fichiers ou d'indisponibilité temporaire du service.
       </p>
       <p className="mt-2">
         Il est recommandé aux utilisateurs de conserver une copie de leurs fichiers originaux avant tout traitement.
@@ -54,11 +62,11 @@ function LegalMentions() {
 
       <h3 className="font-semibold text-neutral-900 mt-5 mb-2">Contact</h3>
       <p>
-        Pour toute question relative au site ou aux présentes mentions légales, vous pouvez nous contacter via le
-        e-mail à l'adresse lazypdf.contact@proton.me.
+        Pour toute question relative au site ou aux présentes mentions légales, vous pouvez nous contacter par e-mail
+        à l'adresse lazypdf.contact@proton.me.
       </p>
 
-      <p className="mt-4 text-xs text-neutral-400">Dernière mise à jour : mars 2026</p>
+      <p className="mt-4 text-xs text-neutral-400">Dernière mise à jour : décembre 2026</p>
     </>
   );
 }

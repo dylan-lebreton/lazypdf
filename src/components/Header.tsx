@@ -89,7 +89,6 @@ function Header() {
     <>
       <header className="relative flex items-center justify-between px-4 py-3 bg-neutral-700 text-white">
         <span className="text-xl font-bold tracking-tight cursor-pointer" onClick={handleReset}>LazyPDF</span>
-        <span className="hidden sm:inline absolute left-1/2 -translate-x-1/2 text-xs text-neutral-400 pointer-events-none">Tous les fichiers ne sont ni conserv&eacute;s, ni exploit&eacute;s, et supprim&eacute;s automatiquement toutes les 24h.</span>
         <div className="flex gap-2">
           <button
             className="px-2.5 py-1 bg-neutral-700 text-white rounded cursor-pointer hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
