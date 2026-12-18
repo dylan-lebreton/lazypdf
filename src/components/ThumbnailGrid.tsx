@@ -668,7 +668,7 @@ interface MarqueeRect {
 function ThumbnailGrid({ isMobile = false }: { isMobile?: boolean }) {
   const pages = useStore((s) => s.pages);
   const gridColumns = useStore((s) => s.gridColumns);
-  const effectiveColumns = isMobile ? Math.min(gridColumns, 2) : gridColumns;
+  const effectiveColumns = gridColumns;
   const toggleSelection = useStore((s) => s.toggleSelection);
   const selectByIds = useStore((s) => s.selectByIds);
   const busy = useStore((s) => s.busy);

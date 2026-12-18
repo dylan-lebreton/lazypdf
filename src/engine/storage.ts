@@ -9,6 +9,8 @@ const TTL_MS = 24 * 60 * 60 * 1000;
 export interface Storage {
   put(key: string, data: Uint8Array): Promise<void>;
   get(key: string): Promise<Uint8Array>;
+  // Delete every stored entry whose key is not in `keep`.
+  prune(keep: Set<string>): Promise<void>;
   saveState(state: unknown): Promise<void>;
   loadState(): Promise<any>;
 }
@@ -36,6 +38,9 @@ export async function openStorage(sessionId: string): Promise<Storage> {
       put: async (key, data) => void blobs.set(key, data),
       // A copy, as the caller may hand the buffer over to the page.
       get: async (key) => blobs.get(key)!.slice(),
+      prune: async (keep) => {
+        for (const key of [...blobs.keys()]) if (!keep.has(key)) blobs.delete(key);
+      },
       saveState: async (state) => void (memoryState = state),
       loadState: async () => memoryState,
     };
@@ -47,7 +52,24 @@ export async function openStorage(sessionId: string): Promise<Storage> {
   // The check runs a few seconds after startup, so that another tab caught in
   // the middle of a reload has taken its lock back.
   if (navigator.locks) {
-    navigator.locks.request(`lazypdf-${sessionId}`, { mode: "shared" }, () => new Promise(() => {}));
+    // The lock is exclusive. If it is not granted quickly, another tab is
+    // using this session (a duplicated tab copies the session id): this tab
+    // then works on a session of its own, so the two never overwrite each other.
+    const granted = await new Promise<boolean>((resolve) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 1500);
+      navigator.locks
+        .request(`lazypdf-${sessionId}`, { signal: controller.signal }, () => {
+          clearTimeout(timer);
+          resolve(true);
+          return new Promise(() => {});
+        })
+        .catch(() => resolve(false));
+    });
+    if (!granted) {
+      sessionId = `${sessionId}-${Date.now()}`;
+      navigator.locks.request(`lazypdf-${sessionId}`, () => new Promise(() => {}));
+    }
   }
   setTimeout(async () => {
     try {
@@ -78,6 +100,13 @@ export async function openStorage(sessionId: string): Promise<Storage> {
     },
     get: async (key) => {
       return (await done(db.transaction("blobs").objectStore("blobs").get(`${sessionId}/${key}`))) as Uint8Array;
+    },
+    prune: async (keep) => {
+      const blobs = db.transaction("blobs", "readwrite").objectStore("blobs");
+      const keys = (await done(blobs.getAllKeys(IDBKeyRange.bound(`${sessionId}/`, `${sessionId}/\uffff`)))) as string[];
+      for (const key of keys) {
+        if (!keep.has(key.slice(sessionId.length + 1))) blobs.delete(key);
+      }
     },
     saveState: async (state) => {
       await done(db.transaction("states", "readwrite").objectStore("states").put({ savedAt: Date.now(), state }, sessionId));

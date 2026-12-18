@@ -78,6 +78,8 @@ function ToolPanel({ mobileSection }: { mobileSection?: "tools" | "export" }) {
   const [resizeW, setResizeW] = useState(String(defaultPreset.w));
   const [resizeH, setResizeH] = useState(String(defaultPreset.h));
   const [targetSizeMB, setTargetSizeMB] = useState("5");
+  const [columnsText, setColumnsText] = useState(String(gridColumns));
+  const [columnsNotice, setColumnsNotice] = useState<string | null>(null);
 
   const isMultiPage = pages.length > 1;
   const isEmpty = pages.length === 0;
@@ -299,13 +301,27 @@ function ToolPanel({ mobileSection }: { mobileSection?: "tools" | "export" }) {
               type="number"
               min="1"
               max="10"
-              value={gridColumns}
-              onChange={(e) =>
-                setGridColumns(Math.max(1, Math.min(10, Number(e.target.value))))
-              }
+              inputMode="numeric"
+              value={columnsText}
+              // The field may be emptied while typing: the grid only follows
+              // once it holds a valid number, and the field snaps back on blur.
+              onChange={(e) => {
+                setColumnsText(e.target.value);
+                if (e.target.value === "" || !Number.isInteger(Number(e.target.value))) return;
+                // Out of range: apply the nearest limit and say so.
+                const columns = Math.max(1, Math.min(10, Number(e.target.value)));
+                setGridColumns(columns);
+                if (columns !== Number(e.target.value)) {
+                  setColumnsText(String(columns));
+                  setColumnsNotice(columns === 10 ? "Maximum : 10 colonnes" : "Minimum : 1 colonne");
+                  window.setTimeout(() => setColumnsNotice(null), 3000);
+                }
+              }}
+              onBlur={() => setColumnsText(String(gridColumns))}
               className="w-14 px-1 py-0.5 text-sm border border-neutral-300 rounded bg-white text-center"
             />
           </label>
+          {columnsNotice && <p className="mt-1 text-xs text-right text-amber-700">{columnsNotice}</p>}
         </div>
 
         {/* Selection */}

@@ -7,3 +7,13 @@
 .loading-bar-inner {
   animation: loading-bar 1.4s ease-in-out infinite;
 }
+
+/* iOS Safari zooms the whole page when a focused field's text is smaller
+   than 16px, and does not zoom back. Keep fields at 16px on touch screens. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

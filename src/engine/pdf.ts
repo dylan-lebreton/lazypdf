@@ -26,7 +26,11 @@ export interface PageData {
 // startup, so the interface shows up immediately.
 let lib: Promise<Lib> | null = null;
 export function loadMupdf(): Promise<Lib> {
-  return (lib ??= import("mupdf"));
+  // A failed download must not stick: the next operation tries again.
+  return (lib ??= import("mupdf").catch((err) => {
+    lib = null;
+    throw err;
+  }));
 }
 
 const num = (n: number) => String(+n.toFixed(4));

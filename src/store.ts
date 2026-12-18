@@ -52,12 +52,14 @@ interface StoreActions {
 }
 
 function loadSettings(): { gridColumns: number } {
+  // Phones start on 2 columns, wider screens on 3.
+  const defaults = { gridColumns: window.innerWidth < 768 ? 2 : 3 };
   try {
     const raw = sessionStorage.getItem(SETTINGS_KEY);
-    if (!raw) return { gridColumns: 3 };
+    if (!raw) return defaults;
     return JSON.parse(raw);
   } catch {
-    return { gridColumns: 3 };
+    return defaults;
   }
 }
 

@@ -495,7 +495,19 @@ async function handle(request: Request): Promise<void> {
       await storage.saveState(state);
     }
     const result: any = await methods[request.method](...request.args);
-    if (request.method !== "getState" && request.method !== "exportFile") await storage.saveState(state);
+    if (request.method !== "getState" && request.method !== "exportFile") {
+      await storage.saveState(state);
+      // Drop the page versions nothing can reach any more: not shown, not
+      // an original, and out of the undo history.
+      const keep = new Set<string>();
+      const reachable = [
+        ...state.pages,
+        ...state.pages.map((p) => p.original),
+        ...state.operations.flatMap((op) => [...op.before, ...op.after]),
+      ];
+      for (const page of reachable) keep.add(page.dataKey).add(page.thumbKey);
+      await storage.prune(keep);
+    }
     const transfer: ArrayBuffer[] = (result.thumbnails ?? []).map((t: { data: Uint8Array }) => t.data.buffer);
     if (request.method === "exportFile") transfer.push(result.data.buffer);
     (self as any).postMessage({ id: request.id, ok: true, result }, transfer);
