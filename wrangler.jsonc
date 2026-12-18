@@ -1,0 +1,9 @@
+// Cloudflare deployment: the built site (dist/) is served as static files.
+// There is no server code.
+{
+  "name": "lazypdf",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
