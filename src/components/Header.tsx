@@ -13,6 +13,8 @@ function Header() {
   const busy = useStore((s) => s.busy);
   const canUndo = useStore((s) => s.canUndo);
   const canRedo = useStore((s) => s.canRedo);
+  const gridColumns = useStore((s) => s.gridColumns);
+  const setGridColumns = useStore((s) => s.setGridColumns);
   const [menuOpen, setMenuOpen] = useState(false);
   const [modal, setModal] = useState<LegalModal>(null);
 
@@ -90,6 +92,32 @@ function Header() {
       <header className="relative flex items-center justify-between px-4 py-3 bg-neutral-700 text-white">
         <span className="text-xl font-bold tracking-tight cursor-pointer" onClick={handleReset}>LazyPDF</span>
         <div className="flex gap-2">
+          {/* Number of columns of the page grid */}
+          <div className="flex items-center mr-1 sm:mr-3" title="Colonnes de la grille">
+            <svg className="hidden sm:block mr-1.5 text-neutral-400" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <rect x="2" y="2" width="5" height="5" rx="1" />
+              <rect x="9" y="2" width="5" height="5" rx="1" />
+              <rect x="2" y="9" width="5" height="5" rx="1" />
+              <rect x="9" y="9" width="5" height="5" rx="1" />
+            </svg>
+            <button
+              className="w-7 py-1 bg-neutral-700 text-white rounded cursor-pointer hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed text-base leading-none"
+              aria-label="Moins de colonnes"
+              disabled={gridColumns <= 1}
+              onClick={() => setGridColumns(gridColumns - 1)}
+            >
+              &minus;
+            </button>
+            <span className="w-5 text-center text-sm tabular-nums">{gridColumns}</span>
+            <button
+              className="w-7 py-1 bg-neutral-700 text-white rounded cursor-pointer hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed text-base leading-none"
+              aria-label="Plus de colonnes"
+              disabled={gridColumns >= 10}
+              onClick={() => setGridColumns(gridColumns + 1)}
+            >
+              +
+            </button>
+          </div>
           <button
             className="px-2.5 py-1 bg-neutral-700 text-white rounded cursor-pointer hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
             title="Annuler"
