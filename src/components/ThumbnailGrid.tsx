@@ -566,6 +566,8 @@ function SortableItem({
     transform: CSS.Transform.toString(transform),
     transition,
     opacity: isDragging ? 0.5 : 1,
+    // The page being dragged stays above the ones it passes over.
+    zIndex: isDragging ? 10 : undefined,
     touchAction: "manipulation" as const,
   };
 
@@ -940,7 +942,15 @@ function ThumbnailGrid({ isMobile = false }: { isMobile?: boolean }) {
   };
 
   const handleMove = async (pageId: string, newPosition: number) => {
-    setBusy(true);
+    // Reorder on screen right away. Waiting for the engine's answer first
+    // made the dropped page slide back to where it came from, then jump.
+    const before = useStore.getState().pages;
+    const from = before.findIndex((p) => p.id === pageId);
+    if (from < 0) return;
+    const moved = [...before];
+    const [page] = moved.splice(from, 1);
+    moved.splice(Math.max(0, Math.min(moved.length, newPosition)), 0, page);
+    useStore.getState().setPages(moved);
     try {
       const result = await reorderPage(pageId, newPosition);
       // Re-sort pages based on returned positions
@@ -951,9 +961,8 @@ function ThumbnailGrid({ isMobile = false }: { isMobile?: boolean }) {
       useStore.getState().setPages(sorted);
       useStore.getState().setUndoRedo(result.can_undo, result.can_redo);
     } catch (err) {
+      useStore.getState().setPages(before);
       useStore.getState().setError(err instanceof Error ? err.message : "Une erreur est survenue");
-    } finally {
-      setBusy(false);
     }
   };
 
